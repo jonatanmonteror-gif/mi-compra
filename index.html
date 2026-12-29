@@ -28,7 +28,7 @@ svg{display:block;flex:none}[hidden]{display:none!important}
 .r{display:flex;align-items:center;gap:12px}.g{flex:1}
 .mu{color:var(--mu)}
 .sub{font-size:13.5px;font-weight:500;color:var(--mu);margin:28px 0 2px}
-.av{border-radius:30%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:600;flex:none;overflow:hidden;width:var(--s);height:var(--s);font-size:calc(var(--s)*.38)}
+.av{background:var(--c);color:#fff;display:grid;place-items:center;font-weight:600;flex:none;overflow:hidden;width:var(--s);height:var(--s);font-size:calc(var(--s)*.38)}
 .av.logo{background:#fff;position:relative}.av.logo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #0000001f}.av img{width:100%;height:100%;object-fit:contain}
 .ib{width:46px;height:46px;border-radius:50%;background:var(--f);display:grid;place-items:center;flex:none}.ib.n{background:none}
 .seg{display:flex;gap:4px}.seg i{height:6px;border-radius:9px;background:color-mix(in srgb,var(--c) 14%,#fff);overflow:hidden}.seg b{display:block;height:100%;background:var(--c);transform-origin:0 0;transition:transform .5s var(--out)}
@@ -308,7 +308,7 @@ const SEC=[
 ];
 const SI=Object.fromEntries(SEC.map(s=>[s[0],s])),IDS=SEC.map(s=>s[0]);
 const CAT=SEC.flatMap(s=>s[3]?s[3].split(',').map(n=>({n,s:s[0]})):[]);
-const BASE=[['mercadona','Mercadona','#00794a'],['lidl','Lidl','#0050aa'],['aldi','Aldi','#122a5c'],['carrefour','Carrefour','#1a56b0'],['spar','SPAR','#00703c'],['consum','Consum','#b84a00'],['bonpreu','Bonpreu','#b3202c'],['caprabo','Caprabo','#1c4f94'],['condis','Condis','#a81e2d'],['dia','Dia','#c4161c'],['bonarea','bonÀrea','#1f6b3a'],['alcampo','Alcampo','#b01f2e']];
+const BASE=[['mercadona','Mercadona','#00794a'],['lidl','Lidl','#0050aa'],['aldi','Aldi','#122a5c'],['carrefour','Carrefour','#1a56b0'],['spar','SPAR','#00703c'],['consum','Consum','#b84a00'],['bonpreu','Bonpreu','#215934'],['caprabo','Caprabo','#1c4f94'],['condis','Condis','#a81e2d'],['dia','Dia','#c4161c'],['bonarea','bonÀrea','#1f6b3a'],['alcampo','Alcampo','#b01f2e']];
 const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d,pic=v=>/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'')?v:'';
 const pl=(n,a,b)=>n+' '+(n===1?a:b),calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 
@@ -349,10 +349,10 @@ function drawHome(){
   const x=heroShop(),L=x?list(x.id):[],T=L.filter(i=>!i.d),A=x?aisles(x.id):[],n=A.filter(k=>k.a.some(i=>!i.d)).length;
   $('hero').hidden=!x;
   if(x){$('hero').dataset.go=x.id;$('hero').style.setProperty('--c',x.c);
-    $('hero').innerHTML=`<span class="r">${av(x,46)}<span class="g n">${E(x.n)}</span>${ic('chevron-right',22)}</span><span class="m"><span class="big">${T.length}</span><span>${T.length?`por comprar<br>en ${pl(n,'pasillo','pasillos')}`:L.length?'todo en<br>el carro':'lista<br>vacía'}</span></span><span class="seg">${A.length?seg(A):'<i style="flex:1"></i>'}</span>`}
+    $('hero').innerHTML=`<span class="r">${av(x,56)}<span class="g n">${E(x.n)}</span>${ic('chevron-right',22)}</span><span class="m"><span class="big">${T.length}</span><span>${T.length?`por comprar<br>en ${pl(n,'pasillo','pasillos')}`:L.length?'todo en<br>el carro':'lista<br>vacía'}</span></span><span class="seg">${A.length?seg(A):'<i style="flex:1"></i>'}</span>`}
   const own=id=>Object.values(S.items).filter(i=>i.st===id&&!i.d),o=shops().filter(k=>!k.off&&k.id!==x?.id),P=o.filter(k=>own(k.id).length),R=o.filter(k=>!own(k.id).length),g=own('');
-  const row=(k,a,s)=>`<button class="r sh" data-go="${E(k.id||'general')}">${av(k,46)}<span class="g t">${E(k.n)}<small>${E(s||a.map(i=>i.n).join(', '))}</small></span><b>${a.length||''}</b></button>`;
-  $('rest').innerHTML=`<div class="sub">Pendiente</div>${row(GEN,g,g.length?'Vale para cualquier súper':'Apunta sin elegir súper')}${P.map(k=>row(k,own(k.id))).join('')}<div class="sub">Más supermercados</div><div class="ok">${R.map(k=>`<button data-go="${E(k.id)}">${av(k,52)}${E(k.n)}</button>`).join('')}<button id="newshop"><span class="av" style="--s:52px;background:var(--f);color:var(--k)">${ic('plus',22)}</span>Otro</button></div><button class="btn s" id="logos" style="margin-top:26px">${ic('image',21)}Poner logotipos</button>`;
+  const row=(k,a,s)=>`<button class="r sh" data-go="${E(k.id||'general')}">${av(k,48)}<span class="g t">${E(k.n)}<small>${E(s||a.map(i=>i.n).join(', '))}</small></span><b>${a.length||''}</b></button>`;
+  $('rest').innerHTML=`<div class="sub">Pendiente</div>${row(GEN,g,g.length?'Vale para cualquier súper':'Apunta sin elegir súper')}${P.map(k=>row(k,own(k.id))).join('')}<div class="sub">Más supermercados</div><div class="ok">${R.map(k=>`<button data-go="${E(k.id)}">${av(k,60)}${E(k.n)}</button>`).join('')}<button id="newshop"><span class="av" style="--s:60px;background:var(--f);color:var(--k)">${ic('plus',22)}</span>Otro</button></div><button class="btn s" id="logos" style="margin-top:26px">${ic('image',21)}Poner logotipos</button>`;
 }
 function drawShop(x){
   const A=aisles(cur),L=A.flatMap(k=>k.a),T=L.filter(i=>!i.d);
@@ -501,7 +501,7 @@ function shrink(f){return new Promise((ok,no)=>{const im=new Image,u=URL.createO
   const d=g.getImageData(0,0,w,h).data,px=(x,y)=>{const i=(y*w+x)*4;return[d[i],d[i+1],d[i+2]]},b=px(0,0),far=(p,q)=>Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2])>48;
   let x0=w,y0=h,x1=0,y1=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(far(px(x,y),b)){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(x1<=x0||y1<=y0){x0=y0=0;x1=w-1;y1=h-1}
-  const m=Math.round(Math.max(x1-x0,y1-y0)*.02),e=px(Math.min(x1,x0+m),Math.min(y1,y0+m)),e2=px(Math.max(x0,x1-m),Math.max(y0,y1-m)),block=far(e,b)&&!far(e,e2),bg=block?e:b,sw=x1-x0+1,sh=y1-y0+1,S=288,r=S*(block?1:.8)/Math.max(sw,sh),o=document.createElement('canvas'),t=o.getContext('2d');
+  const m=Math.round(Math.max(x1-x0,y1-y0)*.02),e=px(Math.min(x1,x0+m),Math.min(y1,y0+m)),e2=px(Math.max(x0,x1-m),Math.max(y0,y1-m)),block=far(e,b)&&!far(e,e2),bg=block?e:b,sw=x1-x0+1,sh=y1-y0+1,S=288,r=S*(block?1:.9)/Math.max(sw,sh),o=document.createElement('canvas'),t=o.getContext('2d');
   o.width=o.height=S;t.fillStyle=`rgb(${bg})`;t.fillRect(0,0,S,S);t.imageSmoothingQuality='high';t.drawImage(c,x0,y0,sw,sh,(S-sw*r)/2,(S-sh*r)/2,sw*r,sh*r);ok(o.toDataURL('image/webp',.92))};im.src=u})}
 function logos(){
   sheet(`<h2>Logotipos</h2><p class="mu" style="margin:4px 0 14px">Se guardan solo en este móvil.</p><button class="btn" id="la">Cargar todos de una vez</button><p class="mu" style="font-size:13px;margin:10px 0 14px">Elige el archivo de logos o varias imágenes con el nombre del súper, como lidl.png.</p>${shops().filter(x=>!x.off).map(x=>`<div class="ln" style="min-height:68px">${av(x,44)}<span class="g">${E(x.n)}</span>${x.logo?`<button class="ib" data-lx="${E(x.id)}" aria-label="Quitar logo de ${E(x.n)}">${ic('trash-2',20)}</button>`:''}<button class="chip" data-lg="${E(x.id)}">${x.logo?'Cambiar':'Elegir'}</button></div>`).join('')}<input type="file" id="lf" accept="image/*" hidden><input type="file" id="lm" accept="image/*,.json,application/json" multiple hidden>`);
