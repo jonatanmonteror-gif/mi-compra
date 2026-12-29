@@ -1,5 +1,5 @@
 // Guarda la app en el móvil para que abra sin cobertura. Si hay red, coge la versión nueva.
-const C='micompra-v1',F=['./','manifest.webmanifest','figtree.woff2','gabarito.woff2','icon-192.png','icon-512.png'];
+const C='micompra-v2',F=['./','manifest.webmanifest','geist.woff2','icon-192.png','icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('micompra-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
